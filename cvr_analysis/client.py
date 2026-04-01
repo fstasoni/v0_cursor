@@ -42,12 +42,12 @@ class CVRClient:
         reraise=True,
     )
     def search(self, body: dict) -> dict:
-        response = self.session.post(self.url, json=body, timeout=(5, 60))
+        response = self.session.post(self.url, json=body, timeout=(30, 60))
 
         if response.status_code == 429:
             retry_after = int(response.headers.get("Retry-After", 10))
             time.sleep(retry_after)
-            response = self.session.post(self.url, json=body, timeout=(5, 60))
+            response = self.session.post(self.url, json=body, timeout=(30, 60))
 
         if response.status_code in (401, 403):
             raise AuthenticationError(
