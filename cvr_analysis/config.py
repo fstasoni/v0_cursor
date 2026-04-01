@@ -1,4 +1,4 @@
-BASE_URL = "https://distribution.virk.dk"
+BASE_URL = "http://distribution.virk.dk"
 INDEX = "cvr-permanent/virksomhed"
 
 MUNICIPALITY_COPENHAGEN = "0101"
@@ -33,11 +33,11 @@ REVENUE_FIELDS = [
 ]
 
 SOURCE_FIELDS = [
-    "cvrNummer",
-    "virksomhedMetadata.nyesteNavn",
-    "virksomhedMetadata.nyestePrimærBranche",
-    "virksomhedMetadata.nyesteAarsbeskaeftigelse",
-    "virksomhedMetadata.nyesteBeliggenhedsadresse",
-    "virksomhedMetadata.nyesteKontaktoplysninger",
-    "regnskab",
+    "Vrvirksomhed.cvrNummer",
+    "Vrvirksomhed.virksomhedMetadata.nyesteNavn",
+    "Vrvirksomhed.virksomhedMetadata.nyestePrimærBranche",
+    "Vrvirksomhed.virksomhedMetadata.nyesteAarsbeskaeftigelse",
+    "Vrvirksomhed.virksomhedMetadata.nyesteBeliggenhedsadresse",
+    "Vrvirksomhed.virksomhedMetadata.nyesteKontaktoplysninger",
+    "Vrvirksomhed.regnskab",
 ]

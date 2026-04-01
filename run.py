@@ -70,7 +70,8 @@ def main():
                 for hit in batch:
                     total_checked += 1
                     source = hit.get("_source", {})
-                    if not source.get("regnskab"):
+                    vr = source.get("Vrvirksomhed", source)
+                    if not vr.get("regnskab"):
                         total_no_regnskab += 1
                         pbar.update(1)
                         continue

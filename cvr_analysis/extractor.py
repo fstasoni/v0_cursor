@@ -87,8 +87,9 @@ def extract_company_record(hit: dict, threshold: float = LABOR_RATIO_THRESHOLD) 
     Parse a CVR Elasticsearch hit. Returns a dict if labor ratio >= threshold, else None.
     """
     source = hit.get("_source", {})
-    cvr = source.get("cvrNummer")
-    meta = source.get("virksomhedMetadata", {})
+    vr = source.get("Vrvirksomhed", source)  # handle both wrapped and flat responses
+    cvr = vr.get("cvrNummer")
+    meta = vr.get("virksomhedMetadata", {})
 
     # Company name
     navn_obj = meta.get("nyesteNavn") or {}
@@ -117,7 +118,7 @@ def extract_company_record(hit: dict, threshold: float = LABOR_RATIO_THRESHOLD) 
     telefon, email = _get_contact(kontakt)
 
     # Financial data
-    regnskab_list = source.get("regnskab")
+    regnskab_list = vr.get("regnskab")
     if not regnskab_list:
         logger.debug("CVR %s: no regnskab, skipping", cvr)
         return None
