@@ -10,7 +10,7 @@ def build_query(municipality_code: str, search_after=None) -> dict:
                 "must": [
                     {
                         "term": {
-                            "Vrvirksomhed.virksomhedMetadata.nyesteBeliggenhedsadresse.kommunekode": municipality_code
+                            "Vrvirksomhed.virksomhedMetadata.nyesteBeliggenhedsadresse.kommune.kommuneKode": municipality_code
                         }
                     }
                 ]

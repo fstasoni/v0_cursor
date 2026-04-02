@@ -67,19 +67,16 @@ def _format_address(addr: dict) -> str:
     return ", ".join(parts)
 
 
-def _get_contact(kontakt_list) -> tuple[str, str]:
-    """Return (telefon, email) from the kontaktoplysninger list."""
-    if not kontakt_list:
-        return "", ""
-    if isinstance(kontakt_list, dict):
-        kontakt_list = [kontakt_list]
-    telefon, email = "", ""
-    for k in kontakt_list:
-        if not telefon and k.get("telefonnummer"):
-            telefon = str(k["telefonnummer"])
-        if not email and k.get("elektroniskPost"):
-            email = str(k["elektroniskPost"])
-    return telefon, email
+def _get_first_kontaktoplysning(items) -> str:
+    """Extract first non-hidden kontaktoplysning from a nested list."""
+    if not items:
+        return ""
+    if isinstance(items, dict):
+        items = [items]
+    for item in items:
+        if not item.get("hemmelig") and item.get("kontaktoplysning"):
+            return str(item["kontaktoplysning"])
+    return ""
 
 
 def extract_company_record(hit: dict, threshold: float = LABOR_RATIO_THRESHOLD) -> Optional[dict]:
@@ -96,7 +93,7 @@ def extract_company_record(hit: dict, threshold: float = LABOR_RATIO_THRESHOLD) 
     navn = navn_obj.get("navn", "") if isinstance(navn_obj, dict) else ""
 
     # Industry
-    branche_obj = meta.get("nyestePrimærBranche") or {}
+    branche_obj = meta.get("nyesteHovedbranche") or {}
     if isinstance(branche_obj, dict):
         branchekode = branche_obj.get("branchekode", "")
         branchetekst = branche_obj.get("branchetekst", "")
@@ -113,9 +110,9 @@ def extract_company_record(hit: dict, threshold: float = LABOR_RATIO_THRESHOLD) 
     adresse_obj = meta.get("nyesteBeliggenhedsadresse") or {}
     adresse = _format_address(adresse_obj)
 
-    # Contact
-    kontakt = meta.get("nyesteKontaktoplysninger") or []
-    telefon, email = _get_contact(kontakt)
+    # Contact — telefonNummer and elektroniskPost are nested arrays on Vrvirksomhed
+    telefon = _get_first_kontaktoplysning(vr.get("telefonNummer"))
+    email = _get_first_kontaktoplysning(vr.get("elektroniskPost"))
 
     # Financial data
     regnskab_list = vr.get("regnskab")

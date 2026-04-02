@@ -1,7 +1,7 @@
 BASE_URL = "http://distribution.virk.dk"
-INDEX = "cvr-permanent/virksomhed"
+INDEX = "cvr-permanent"
 
-MUNICIPALITY_COPENHAGEN = "0101"
+MUNICIPALITY_COPENHAGEN = 101  # integer in the API, not string
 
 LABOR_RATIO_THRESHOLD = 0.70
 PAGE_SIZE = 100
@@ -12,7 +12,6 @@ LABOR_COST_FIELDS = [
     "loenomkostninger",
     "personaleomkostninger",
     "lønninger",
-    "loenomkostninger",
 ]
 
 # Total cost field names to try as denominator
@@ -35,9 +34,10 @@ REVENUE_FIELDS = [
 SOURCE_FIELDS = [
     "Vrvirksomhed.cvrNummer",
     "Vrvirksomhed.virksomhedMetadata.nyesteNavn",
-    "Vrvirksomhed.virksomhedMetadata.nyestePrimærBranche",
+    "Vrvirksomhed.virksomhedMetadata.nyesteHovedbranche",
     "Vrvirksomhed.virksomhedMetadata.nyesteAarsbeskaeftigelse",
     "Vrvirksomhed.virksomhedMetadata.nyesteBeliggenhedsadresse",
-    "Vrvirksomhed.virksomhedMetadata.nyesteKontaktoplysninger",
+    "Vrvirksomhed.telefonNummer",
+    "Vrvirksomhed.elektroniskPost",
     "Vrvirksomhed.regnskab",
 ]

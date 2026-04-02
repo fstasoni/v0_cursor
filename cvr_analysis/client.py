@@ -32,7 +32,7 @@ def get_session() -> requests.Session:
 class CVRClient:
     def __init__(self, session: requests.Session):
         self.session = session
-        self.url = f"{BASE_URL}/{INDEX}/_search"
+        self.url = f"{BASE_URL}/{INDEX}/_doc/_search"
 
     @retry(
         wait=wait_exponential(multiplier=1, min=2, max=60),
